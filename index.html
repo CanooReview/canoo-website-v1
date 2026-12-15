@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canoo — The human trust layer for B2B marketing teams</title>
+  <meta name="description" content="Canoo is the paid trade media review platform: the human trust layer for B2B marketing teams in the age of AI. Launching soon.">
+  <meta name="theme-color" content="#3941FF">
+  <meta property="og:title" content="Canoo — Paid trade media review platform">
+  <meta property="og:description" content="The human trust layer for B2B marketing teams in the age of AI.">
+  <meta property="og:url" content="https://canoo.tech/">
+  <meta property="og:image" content="https://canoo.tech/mark-blue.png">
+  <link rel="canonical" href="https://canoo.tech/">
+  <link rel="icon" type="image/png" href="mark-blue.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #3941FF; --lime: #B2FF3C; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--blue); color: #fff;
+      -webkit-font-smoothing: antialiased;
+      border-top: 8px solid var(--lime);
+    }
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: calc(100vh - 8px);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(56px, 9vw, 110px) clamp(20px, 7vw, 96px) clamp(80px, 9vw, 110px);
+    }
+    .loops { position: absolute; right: -10%; top: 50%; transform: translateY(-50%); width: 90%; max-width: 1300px; opacity: .22; pointer-events: none; }
+    .content { position: relative; max-width: 1100px; }
+    .mark { width: clamp(90px, 12vw, 150px); margin-bottom: 36px; display: block; }
+    .pill {
+      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 999px; background: var(--lime); color: #000; margin-bottom: 26px;
+    }
+    .eyebrow { font-weight: 700; font-size: clamp(18px, 2.2vw, 24px); text-transform: uppercase; margin-bottom: 18px; }
+    h1 { font-weight: 300; letter-spacing: -.035em; line-height: 1.02; font-size: clamp(42px, 7vw, 92px); max-width: 15ch; }
+    h1 b { font-weight: 700; }
+    .lead { margin-top: 26px; max-width: 36rem; font-size: clamp(17px, 2vw, 20px); line-height: 1.5; color: rgba(255,255,255,.86); }
+
+    form {
+      margin-top: 40px; display: flex; gap: 8px; width: 100%; max-width: 480px;
+      background: #fff; border-radius: 999px; padding: 6px;
+    }
+    input {
+      flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: inherit; font-size: 16px; padding: 12px 18px; color: #000;
+    }
+    input::placeholder { color: #8a8a8a; }
+    button {
+      border: 0; border-radius: 999px; cursor: pointer;
+      background: var(--lime); color: #000;
+      font: inherit; font-weight: 600; font-size: 15px; padding: 12px 22px;
+      transition: background .15s ease;
+    }
+    button:hover { background: #c3ff66; }
+    .note { margin-top: 12px; font-size: 14px; min-height: 1.3em; color: rgba(255,255,255,.85); }
+    .sr { position: absolute; left: -9999px; }
+
+    .foot {
+      position: absolute; left: clamp(20px, 7vw, 96px); right: clamp(20px, 7vw, 96px); bottom: 28px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,.7);
+    }
+    .foot a { color: #fff; text-decoration: none; }
+    .foot a:hover { color: var(--lime); }
+
+    @media (max-width: 480px) {
+      form { flex-direction: column; border-radius: 22px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <svg class="loops" viewBox="0 0 1200 800" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
+      <path d="M600 40 C330 40 110 240 110 400 C110 560 330 760 600 760 L1300 760"/>
+      <path d="M640 140 C430 140 260 280 260 400 C260 520 430 660 640 660 L1300 660"/>
+      <path d="M680 240 C540 240 420 320 420 400 C420 480 540 560 680 560 L1300 560"/>
+      <path d="M720 330 C650 330 590 365 590 400 C590 435 650 470 720 470 L1300 470"/>
+      <path d="M600 40 L760 40 C820 40 850 60 890 100 L960 170 C1000 210 1030 230 1090 230 L1300 230"/>
+    </svg>
+
+    <div class="content">
+      <img class="mark" src="mark-white.png" alt="Canoo">
+      <div class="pill">Launching soon</div>
+      <div class="eyebrow">Paid trade media review platform</div>
+      <h1>The human <b>trust layer</b> for B2B marketing teams in the age of AI.</h1>
+      <p class="lead">Discover, compare and choose trade media vendors based on reviews from marketers who actually ran the campaigns.</p>
+
+      <!-- Opens the visitor's email app with a message to admin@canoo.tech.
+           To collect sign-ups automatically: free form at formspree.io, then add
+           action="https://formspree.io/f/YOUR_ID" method="POST" to <form>, name="email" to <input>, and delete the <script>. -->
+      <form id="signup" novalidate>
+        <label class="sr" for="email">Work email</label>
+        <input id="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <button type="submit">Get early access</button>
+      </form>
+      <p class="note" id="note" role="status"></p>
+    </div>
+
+    <div class="foot">
+      <span>© <span id="year">2026</span> Canoo. All rights reserved.</span>
+      <a href="mailto:admin@canoo.tech">admin@canoo.tech</a>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('signup').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var note = document.getElementById('note');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Please enter a valid email address.'; return; }
+      window.location.href = 'mailto:admin@canoo.tech?subject=' + encodeURIComponent('Canoo early access') +
+        '&body=' + encodeURIComponent('Please add me to the Canoo early access list.\n\nEmail: ' + email);
+      note.textContent = 'Thanks! Just send the email that opened to confirm.';
+    });
+  </script>
+</body>
+</html>
