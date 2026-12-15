@@ -52,6 +52,12 @@
       font: inherit; font-size: 16px; padding: 12px 18px; color: #000;
     }
     input::placeholder { color: #8a8a8a; }
+    input { border-radius: 999px; }
+    /* stop browser autofill painting the box light blue */
+    input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 100px #fff inset; -webkit-text-fill-color: #000; caret-color: #000;
+    }
+    button[disabled] { opacity: .6; cursor: default; }
     button {
       border: 0; border-radius: 999px; cursor: pointer;
       background: var(--lime); color: #000;
@@ -93,12 +99,12 @@
       <h1>The human <b>trust layer</b> for B2B marketing teams in the age of AI.</h1>
       <p class="lead">Discover, compare and choose trade media vendors based on reviews from marketers who actually ran the campaigns.</p>
 
-      <!-- Opens the visitor's email app with a message to admin@canoo.tech.
-           To collect sign-ups automatically: free form at formspree.io, then add
-           action="https://formspree.io/f/YOUR_ID" method="POST" to <form>, name="email" to <input>, and delete the <script>. -->
+      <!-- Sign-ups are sent to admin@canoo.tech by FormSubmit (free, no account needed).
+           The very first sign-up triggers an "Activate form" email to admin@canoo.tech: click it once. -->
       <form id="signup" novalidate>
         <label class="sr" for="email">Work email</label>
-        <input id="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Get early access</button>
       </form>
       <p class="note" id="note" role="status"></p>
