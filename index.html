@@ -6,7 +6,7 @@
   <title>Canoo — The human trust layer for B2B marketing teams</title>
   <meta name="description" content="Canoo is the paid trade media review platform: the human trust layer for B2B marketing teams in the age of AI. Launching soon.">
   <meta name="theme-color" content="#3941FF">
-  <meta property="og:title" content="Canoo — Trade media data you can rely on">
+  <meta property="og:title" content="Canoo — Paid trade media review platform">
   <meta property="og:description" content="The human trust layer for B2B marketing teams in the age of AI.">
   <meta property="og:url" content="https://canoo.tech/">
   <meta property="og:image" content="https://canoo.tech/mark-blue.png">
@@ -95,8 +95,8 @@
     <div class="content">
       <img class="mark" src="mark-white.png" alt="Canoo">
       <div class="pill">Launching soon</div>
-      <div class="eyebrow">Trade media data you can rely on</div>
-      <h1>The human <b>trust layer</b> for B2B marketing teams.</h1>
+      <div class="eyebrow">Paid trade media review platform</div>
+      <h1>The human <b>trust layer</b> for B2B marketing teams in the age of AI.</h1>
       <p class="lead">Discover, compare and choose trade media vendors based on reviews from marketers who actually ran the campaigns.</p>
 
       <!-- Sign-ups are sent to admin@canoo.tech by FormSubmit (free, no account needed).
@@ -118,14 +118,24 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('signup').addEventListener('submit', function (e) {
+    var form = document.getElementById('signup');
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = document.getElementById('email').value.trim();
       var note = document.getElementById('note');
+      var btn = form.querySelector('button');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Please enter a valid email address.'; return; }
-      window.location.href = 'mailto:admin@canoo.tech?subject=' + encodeURIComponent('Canoo early access') +
-        '&body=' + encodeURIComponent('Please add me to the Canoo early access list.\n\nEmail: ' + email);
-      note.textContent = 'Thanks! Just send the email that opened to confirm.';
+      if (form.elements._honey.value) return; // bot
+      btn.disabled = true; note.textContent = 'Sending…';
+      fetch('https://formsubmit.co/ajax/admin@canoo.tech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email: email, _subject: 'New Canoo early access sign-up', _template: 'table' })
+      })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function () { note.textContent = "Thanks! You're on the list."; form.reset(); })
+      .catch(function () { note.textContent = 'Something went wrong. Please email admin@canoo.tech.'; })
+      .finally(function () { btn.disabled = false; });
     });
   </script>
 </body>
